@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOIR — Ресторан и Бар</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400&display=swap');
+        :root { --bg: #0A0A0A; --text: #EAEAEA; --gold: #D4AF37; --muted: #666; }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; }
+        .reveal { opacity: 0; transform: translateY(30px); transition: 1s ease; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        
+        .hero { height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; background: linear-gradient(rgba(10,10,10,0.7), rgba(10,10,10,0.9)), url('https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?q=80&w=2000&auto=format&fit=crop') center/cover; }
+        .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(60px, 10vw, 140px); letter-spacing: 10px; color: var(--gold); margin-bottom: 20px; }
+        .hero p { text-transform: uppercase; letter-spacing: 5px; font-size: 14px; color: var(--muted); }
+        
+        .section { padding: 120px 5%; max-width: 1200px; margin: 0 auto; }
+        .menu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; }
+        .menu-item { border-bottom: 1px solid #222; padding: 25px 0; display: flex; justify-content: space-between; align-items: baseline; }
+        .menu-item h4 { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 400; }
+        .menu-item span { color: var(--gold); font-family: 'Playfair Display', serif; font-size: 20px; }
+        
+        .booking { background: #111; padding: 100px 5%; text-align: center; border-top: 1px solid #222; }
+        .booking h2 { font-family: 'Playfair Display', serif; font-size: 48px; color: var(--gold); margin-bottom: 40px; }
+        .form-inline { display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; max-width: 800px; margin: 0 auto; }
+        input { padding: 15px 25px; background: #000; border: 1px solid #333; color: #fff; outline: none; font-family: 'Inter', sans-serif; }
+        input:focus { border-color: var(--gold); }
+        button { padding: 15px 40px; background: var(--gold); color: #000; border: none; font-weight: bold; cursor: pointer; text-transform: uppercase; letter-spacing: 2px; transition: 0.3s; }
+        button:hover { background: #fff; }
+        @media(max-width: 768px) { .menu-grid { grid-template-columns: 1fr; } .form-inline { flex-direction: column; } }
+    </style>
+</head>
+<body>
+    <section class="hero reveal">
+        <div>
+            <h1>NOIR</h1>
+            <p>Restaurant & Bar</p>
+        </div>
+    </section>
+    <section class="section">
+        <div class="menu-grid">
+            <div class="reveal">
+                <h3 style="font-family:'Playfair Display'; font-size:36px; margin-bottom:30px; color:var(--gold);">Авторские закуски</h3>
+                <div class="menu-item"><h4>Тартар из мраморной говядины</h4><span>1 200 ₽</span></div>
+                <div class="menu-item"><h4>Устрицы Fine de Claire</h4><span>800 ₽</span></div>
+                <div class="menu-item"><h4>Севиче из сибаса</h4><span>950 ₽</span></div>
+            </div>
+            <div class="reveal" style="transition-delay: 0.2s;">
+                <h3 style="font-family:'Playfair Display'; font-size:36px; margin-bottom:30px; color:var(--gold);">Горячее</h3>
+                <div class="menu-item"><h4>Стейк Рибай (400г)</h4><span>3 500 ₽</span></div>
+                <div class="menu-item"><h4>Чилийский сибас</h4><span>2 100 ₽</span></div>
+                <div class="menu-item"><h4>Трюфельная паста</h4><span>1 800 ₽</span></div>
+            </div>
+        </div>
+    </section>
+    <section class="booking reveal">
+        <h2>Забронировать столик</h2>
+        <form action="https://formsubmit.co/youkku268@gmail.com" method="POST" class="form-inline">
+            <input type="text" name="Имя" placeholder="Ваше имя" required>
+            <input type="tel" name="Телефон" placeholder="Телефон" required>
+            <input type="date" name="Дата" required>
+            <button type="submit">Забронировать</button>
+        </form>
+    </section>
+    <script>
+        const observer = new IntersectionObserver((entries) => { entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('active'); }); }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
