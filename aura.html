@@ -1,67 +1,365 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AURA Estate — Премиальная недвижимость</title>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500&display=swap');
-        :root { --bg: #F8F7F5; --text: #1A1A1A; --accent: #C1A06A; --muted: #888; }
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { background: var(--bg); color: var(--text); font-family: 'Montserrat', sans-serif; overflow-x: hidden; }
-        .reveal { opacity: 0; transform: translateY(40px); transition: 1s cubic-bezier(0.16, 1, 0.3, 1); }
-        .reveal.active { opacity: 1; transform: translateY(0); }
-        
-        header { display: flex; justify-content: space-between; padding: 30px 5%; position: absolute; width: 100%; z-index: 10; color: #fff; }
-        .logo { font-family: 'Cormorant Garamond', serif; font-size: 28px; letter-spacing: 2px; }
-        
-        .hero { height: 100vh; display: flex; align-items: center; padding: 0 5%; background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?q=80&w=2000&auto=format&fit=crop') center/cover; color: #fff; }
-        .hero h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(50px, 8vw, 110px); font-weight: 400; line-height: 1; max-width: 900px; }
-        .hero h1 span { font-style: italic; color: var(--accent); }
-        
-        .section { padding: 120px 5%; }
-        .section-title { font-family: 'Cormorant Garamond', serif; font-size: 56px; margin-bottom: 60px; font-weight: 400; }
-        
-        .projects { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
-        .project { position: relative; overflow: hidden; height: 600px; }
-        .project img { width: 100%; height: 100%; object-fit: cover; transition: 0.8s; }
-        .project:hover img { transform: scale(1.05); }
-        .project-info { position: absolute; bottom: 0; left: 0; padding: 40px; background: linear-gradient(transparent, rgba(0,0,0,0.8)); color: #fff; width: 100%; }
-        .project-info h3 { font-family: 'Cormorant Garamond', serif; font-size: 32px; }
-        
-        .form-section { background: #fff; padding: 100px 5%; text-align: center; }
-        .form-box { max-width: 500px; margin: 0 auto; }
-        input, select { width: 100%; padding: 20px; margin-bottom: 20px; border: 1px solid #ddd; background: var(--bg); font-family: 'Montserrat', sans-serif; outline: none; }
-        button { width: 100%; padding: 20px; background: var(--text); color: #fff; border: none; font-size: 16px; cursor: pointer; text-transform: uppercase; letter-spacing: 2px; transition: 0.3s; }
-        button:hover { background: var(--accent); }
-        
-        @media (max-width: 900px) { .projects { grid-template-columns: 1fr; } .project { height: 400px; } }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AURA Estate — Премиальная недвижимость</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap');
+:root { --bg:#F8F7F5; --text:#1A1A1A; --accent:#C1A06A; --muted:#888; --dark:#1A1A1A; --border:#E5E0D8; }
+* { box-sizing:border-box; margin:0; padding:0; }
+body { background:var(--bg); color:var(--text); font-family:'Montserrat',sans-serif; overflow-x:hidden; line-height:1.6; }
+.reveal { opacity:0; transform:translateY(40px); transition:1s cubic-bezier(0.16,1,0.3,1); }
+.reveal.active { opacity:1; transform:translateY(0); }
+h1,h2,h3,h4 { font-family:'Cormorant Garamond',serif; font-weight:600; }
+
+header { display:flex; justify-content:space-between; align-items:center; padding:24px 5%; position:absolute; width:100%; z-index:10; color:#fff; }
+.logo { font-family:'Cormorant Garamond',serif; font-size:26px; letter-spacing:3px; }
+.logo span { color:var(--accent); }
+.nav { display:flex; gap:32px; }
+.nav a { color:#fff; text-decoration:none; font-size:13px; letter-spacing:2px; text-transform:uppercase; transition:0.2s; }
+.nav a:hover { color:var(--accent); }
+.header-phone { color:#fff; text-decoration:none; font-size:14px; letter-spacing:1px; }
+
+/* HERO */
+.hero { height:100vh; min-height:700px; display:flex; align-items:center; padding:0 5%; background:linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.55)), url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?q=80&w=2000&auto=format&fit=crop') center/cover; color:#fff; }
+.hero-content { max-width:900px; }
+.hero-tag { font-size:12px; letter-spacing:4px; text-transform:uppercase; color:var(--accent); margin-bottom:24px; }
+.hero h1 { font-size:clamp(48px,7vw,96px); font-weight:400; line-height:1.05; margin-bottom:32px; }
+.hero h1 span { font-style:italic; color:var(--accent); }
+.hero p { font-size:18px; color:#ddd; max-width:520px; margin-bottom:40px; font-weight:300; }
+.btn { display:inline-block; background:var(--accent); color:#fff; padding:16px 42px; text-decoration:none; font-size:13px; letter-spacing:3px; text-transform:uppercase; transition:0.3s; border:none; cursor:pointer; font-family:'Montserrat',sans-serif; }
+.btn:hover { background:#a8874f; transform:translateY(-2px); box-shadow:0 8px 24px rgba(193,160,106,0.3); }
+.btn-outline { background:transparent; border:1px solid #fff; color:#fff; }
+.btn-outline:hover { background:#fff; color:var(--text); }
+
+/* STATS BAR */
+.stats-bar { background:var(--dark); color:#fff; padding:60px 5%; display:grid; grid-template-columns:repeat(4,1fr); gap:40px; text-align:center; }
+.stat-num { font-family:'Cormorant Garamond',serif; font-size:56px; font-weight:400; color:var(--accent); line-height:1; margin-bottom:8px; }
+.stat-label { font-size:11px; letter-spacing:2px; text-transform:uppercase; color:#999; }
+
+/* SECTION */
+.section { padding:120px 5%; }
+.section-tag { font-size:11px; letter-spacing:4px; text-transform:uppercase; color:var(--accent); margin-bottom:16px; }
+.section-title { font-family:'Cormorant Garamond',serif; font-size:clamp(36px,5vw,64px); font-weight:400; margin-bottom:20px; line-height:1.1; }
+.section-desc { font-size:17px; color:var(--muted); max-width:640px; margin-bottom:60px; }
+
+/* ABOUT */
+.about { display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center; }
+.about-img { height:560px; background:url('https://images.unsplash.com/photo-1613490493576-7fde63acd811?q=80&w=1000&auto=format&fit=crop') center/cover; }
+.about-text h2 { margin-bottom:24px; }
+.about-text p { margin-bottom:20px; color:#444; }
+.about-features { display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-top:32px; }
+.af-item { border-top:1px solid var(--border); padding-top:16px; }
+.af-item h4 { font-size:20px; margin-bottom:6px; }
+.af-item p { font-size:13px; color:var(--muted); }
+
+/* SERVICES */
+.services-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:32px; }
+.service { background:#fff; padding:48px 36px; border:1px solid var(--border); transition:0.3s; }
+.service:hover { transform:translateY(-8px); box-shadow:0 20px 50px rgba(0,0,0,0.08); border-color:var(--accent); }
+.service-num { font-family:'Cormorant Garamond',serif; font-size:48px; color:var(--accent); line-height:1; margin-bottom:20px; }
+.service h3 { font-size:26px; margin-bottom:14px; }
+.service p { font-size:14px; color:var(--muted); }
+
+/* PROJECTS */
+.projects-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:32px; }
+.project { position:relative; overflow:hidden; height:520px; cursor:pointer; }
+.project img { width:100%; height:100%; object-fit:cover; transition:0.8s cubic-bezier(0.16,1,0.3,1); }
+.project:hover img { transform:scale(1.06); }
+.project-info { position:absolute; bottom:0; left:0; padding:40px; background:linear-gradient(transparent, rgba(0,0,0,0.85)); color:#fff; width:100%; }
+.project-info h3 { font-size:32px; margin-bottom:8px; }
+.project-info .meta { font-size:13px; letter-spacing:2px; text-transform:uppercase; color:var(--accent); }
+.project-info .desc { font-size:14px; color:#ddd; margin-top:12px; max-width:400px; }
+
+/* PROCESS */
+.process { background:var(--dark); color:#fff; }
+.process .section-desc { color:#aaa; }
+.process-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:40px; }
+.step { border-top:1px solid #333; padding-top:24px; }
+.step-num { font-family:'Cormorant Garamond',serif; font-size:20px; color:var(--accent); letter-spacing:3px; margin-bottom:16px; }
+.step h4 { font-size:22px; margin-bottom:12px; font-family:'Cormorant Garamond',serif; }
+.step p { font-size:14px; color:#999; line-height:1.6; }
+
+/* REVIEWS */
+.reviews-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:32px; }
+.review { background:#fff; padding:40px; border:1px solid var(--border); }
+.review-text { font-family:'Cormorant Garamond',serif; font-size:20px; font-style:italic; line-height:1.5; margin-bottom:24px; color:var(--text); }
+.review-author { display:flex; align-items:center; gap:14px; }
+.review-avatar { width:48px; height:48px; border-radius:50%; background:var(--accent); display:flex; align-items:center; justify-content:center; color:#fff; font-family:'Cormorant Garamond',serif; font-size:20px; }
+.review-name { font-size:14px; font-weight:500; }
+.review-role { font-size:12px; color:var(--muted); }
+
+/* CTA / FORM */
+.form-section { background:var(--dark); color:#fff; padding:120px 5%; }
+.form-wrap { max-width:600px; margin:0 auto; text-align:center; }
+.form-wrap h2 { font-size:clamp(36px,5vw,56px); margin-bottom:16px; font-weight:400; }
+.form-wrap p { color:#aaa; margin-bottom:48px; font-size:17px; }
+.form-wrap input, .form-wrap select { width:100%; padding:18px; margin-bottom:16px; background:#242424; border:1px solid #333; color:#fff; font-size:15px; font-family:'Montserrat',sans-serif; outline:none; transition:0.2s; }
+.form-wrap input:focus, .form-wrap select:focus { border-color:var(--accent); }
+.form-wrap button { width:100%; padding:20px; background:var(--accent); color:#fff; border:none; font-size:13px; letter-spacing:3px; text-transform:uppercase; cursor:pointer; font-family:'Montserrat',sans-serif; transition:0.3s; }
+.form-wrap button:hover { background:#a8874f; }
+
+/* FOOTER */
+footer { background:#111; color:#888; padding:60px 5%; text-align:center; }
+footer .logo { color:#fff; margin-bottom:20px; }
+footer p { font-size:13px; margin-bottom:8px; }
+footer a { color:var(--accent); text-decoration:none; }
+
+@media (max-width:900px) {
+  .nav { display:none; }
+  .stats-bar { grid-template-columns:1fr 1fr; }
+  .about { grid-template-columns:1fr; gap:40px; }
+  .about-img { height:400px; }
+  .services-grid, .projects-grid, .reviews-grid { grid-template-columns:1fr; }
+  .process-grid { grid-template-columns:1fr 1fr; }
+  .project { height:400px; }
+}
+</style>
 </head>
 <body>
-    <header><div class="logo">AURA ESTATE</div><div>+7 (999) 000-00-00</div></header>
-    <section class="hero"><div class="reveal"><h1>Архитектура<br>вашей <span>свободы</span></h1></div></section>
-    <section class="section">
-        <h2 class="section-title reveal">Избранные проекты</h2>
-        <div class="projects">
-            <div class="project reveal"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1000&auto=format&fit=crop"><div class="project-info"><h3>Вилла "Ривьера"</h3><p>1200 м² · Сочи</p></div></div>
-            <div class="project reveal" style="transition-delay: 0.1s;"><img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=1000&auto=format&fit=crop"><div class="project-info"><h3>Дом "Барн"</h3><p>350 м² · Подмосковье</p></div></div>
+
+<header>
+  <div class="logo">AURA <span>ESTATE</span></div>
+  <nav class="nav">
+    <a href="#about">О нас</a>
+    <a href="#services">Услуги</a>
+    <a href="#projects">Проекты</a>
+    <a href="#process">Процесс</a>
+    <a href="#contact">Контакты</a>
+  </nav>
+  <a href="tel:+79990000000" class="header-phone">+7 (999) 000-00-00</a>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-tag">Премиальная недвижимость · Москва и область</div>
+    <h1>Архитектура<br>вашей <span>свободы</span></h1>
+    <p>Создаём дома, в которых хочется жить. Индивидуальные проекты, премиальные материалы, полный цикл — от идеи до новоселья.</p>
+    <a href="#contact" class="btn">Обсудить проект</a>
+  </div>
+</section>
+
+<section class="stats-bar">
+  <div><div class="stat-num">14</div><div class="stat-label">лет на рынке</div></div>
+  <div><div class="stat-num">180+</div><div class="stat-label">домов построено</div></div>
+  <div><div class="stat-num">5</div><div class="stat-label">лет гарантии</div></div>
+  <div><div class="stat-num">98%</div><div class="stat-label">клиентов рекомендуют</div></div>
+</section>
+
+<section class="section" id="about">
+  <div class="about reveal">
+    <div class="about-img"></div>
+    <div class="about-text">
+      <div class="section-tag">О компании</div>
+      <h2 class="section-title">Мы строим<br>не просто дома</h2>
+      <p>Каждый проект — это отражение характера и образа жизни наших клиентов. Мы не работаем по шаблонам: архитектор, инженер и дизайнер создают пространство под конкретную семью.</p>
+      <p>От подбора участка до финальной отделки — один подрядчик, один договор, одна ответственность. Без субподрядов и перекладывания вины.</p>
+      <div class="about-features">
+        <div class="af-item"><h4>Собственная бригада</h4><p>Без посредников и субподрядчиков. Все мастера в штате.</p></div>
+        <div class="af-item"><h4>Фиксированная смета</h4><p>Цена в договоре не меняется. Перерасход менее 2%.</p></div>
+        <div class="af-item"><h4>Гарантия 5 лет</h4><p>На конструктив и все инженерные системы.</p></div>
+        <div class="af-item"><h4>Свой дизайн-проект</h4><p>Индивидуальная архитектура и планировка под вас.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="services" style="background:#F2EFEA;">
+  <div class="reveal">
+    <div class="section-tag">Услуги</div>
+    <h2 class="section-title">Полный цикл работ</h2>
+    <p class="section-desc">От проекта до благоустройства. Мы закрываем весь спектр задач, чтобы вы не тратили время на подрядчиков.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service reveal">
+      <div class="service-num">01</div>
+      <h3>Проектирование</h3>
+      <p>Архитектурный проект, планировки, инженерные разделы, 3D-визуализация и дизайн-проект интерьера.</p>
+    </div>
+    <div class="service reveal">
+      <div class="service-num">02</div>
+      <h3>Строительство</h3>
+      <p>Дома из газобетона, кирпича, керамических блоков. Полный цикл — от фундамента до кровли.</p>
+    </div>
+    <div class="service reveal">
+      <div class="service-num">03</div>
+      <h3>Отделка</h3>
+      <p>Внутренние и фасадные работы, инженерия, ландшафт. Сдаём объект под ключ.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="projects">
+  <div class="reveal">
+    <div class="section-tag">Проекты</div>
+    <h2 class="section-title">Избранные работы</h2>
+    <p class="section-desc">Реализованные проекты в Москве и области. Каждый — под конкретного клиента.</p>
+  </div>
+  <div class="projects-grid">
+    <div class="project reveal">
+      <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1200&auto=format&fit=crop" alt="Вилла Ривьера">
+      <div class="project-info">
+        <div class="meta">1200 м² · Сочи</div>
+        <h3>Вилла «Ривьера»</h3>
+        <p class="desc">Современная вилла с панорамными окнами, бассейном и выходом к морю. 18 месяцев строительства.</p>
+      </div>
+    </div>
+    <div class="project reveal">
+      <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=1200&auto=format&fit=crop" alt="Дом Барн">
+      <div class="project-info">
+        <div class="meta">350 м² · Подмосковье</div>
+        <h3>Дом «Барн»</h3>
+        <p class="desc">Современный барнхаус с открытой планировкой. Проект и строительство под ключ за 10 месяцев.</p>
+      </div>
+    </div>
+    <div class="project reveal">
+      <img src="https://images.unsplash.com/photo-1613977257363-707ba9348227?q=80&w=1200&auto=format&fit=crop" alt="Дом Модерн">
+      <div class="project-info">
+        <div class="meta">280 м² · Новая Рига</div>
+        <h3>Дом «Модерн»</h3>
+        <p class="desc">Лаконичная архитектура, плоская кровля, панорамное остекление. Энергоэффективный дом.</p>
+      </div>
+    </div>
+    <div class="project reveal">
+      <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=1200&auto=format&fit=crop" alt="Резиденция">
+      <div class="project-info">
+        <div class="meta">600 м² · Рублёво-Успенское</div>
+        <h3>Резиденция «Тишина»</h3>
+        <p class="desc">Закрытый участок, приватный сад, спа-зона. Классическая архитектура в современной интерпретации.</p>
+      </div>
+    </div>
+    <div class="project reveal">
+      <img src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?q=80&w=1200&auto=format&fit=crop" alt="Дом Скандинавия">
+      <div class="project-info">
+        <div class="meta">240 м² · Истра</div>
+        <h3>Дом «Скандинавия»</h3>
+        <p class="desc">Каркасный дом по скандинавской технологии. Тёплый, тихий, с большими окнами и террасой.</p>
+      </div>
+    </div>
+    <div class="project reveal">
+      <img src="https://images.unsplash.com/photo-1605276374104-dee2a0ed3cd6?q=80&w=1200&auto=format&fit=crop" alt="Таунхаус">
+      <div class="project-info">
+        <div class="meta">180 м² · Одинцово</div>
+        <h3>Таунхаус «Линия»</h3>
+        <p class="desc">Компактный таунхаус с собственным участком. Идеально для семьи с детьми.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section process" id="process">
+  <div class="reveal">
+    <div class="section-tag">Процесс</div>
+    <h2 class="section-title" style="color:#fff;">От идеи до новоселья</h2>
+    <p class="section-desc">Прозрачный процесс с контролем на каждом этапе. Вы знаете, что происходит и сколько это стоит.</p>
+  </div>
+  <div class="process-grid">
+    <div class="step reveal">
+      <div class="step-num">01</div>
+      <h4>Заявка и встреча</h4>
+      <p>Обсуждаем задачу, выезжаем на участок, делаем предварительный расчёт.</p>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">02</div>
+      <h4>Проект и смета</h4>
+      <p>Архитектурный проект, детальная смета, договор с фиксированной ценой.</p>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">03</div>
+      <h4>Строительство</h4>
+      <p>Работаем по графику, еженедельные отчёты с фото и видео с объекта.</p>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">04</div>
+      <h4>Сдача и гарантия</h4>
+      <p>Принимаете объект, получаете документы и гарантию 5 лет на всё.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="reveal">
+    <div class="section-tag">Отзывы</div>
+    <h2 class="section-title">Говорят клиенты</h2>
+  </div>
+  <div class="reviews-grid">
+    <div class="review reveal">
+      <div class="review-text">«Построили дом за 10 месяцев, как и обещали. Смета не выросла ни на рубль. Отдельное спасибо прорабу — всегда на связи.»</div>
+      <div class="review-author">
+        <div class="review-avatar">А</div>
+        <div>
+          <div class="review-name">Анна К.</div>
+          <div class="review-role">Дом 350 м², Подмосковье</div>
         </div>
-    </section>
-    <section class="form-section reveal">
-        <div class="form-box">
-            <h2 class="section-title" style="font-size: 42px;">Обсудить проект</h2>
-            <form action="https://formsubmit.co/youkku268@gmail.com" method="POST">
-                <input type="text" name="Имя" placeholder="Ваше имя" required>
-                <input type="tel" name="Телефон" placeholder="Телефон" required>
-                <select name="Бюджет"><option>Бюджет до 50 млн</option><option>Бюджет от 50 млн</option></select>
-                <button type="submit">Отправить</button>
-            </form>
+      </div>
+    </div>
+    <div class="review reveal">
+      <div class="review-text">«Обращались после неудачного опыта с другой компанией. Здесь всё по-другому: договор, график, отчёты. Рекомендую.»</div>
+      <div class="review-author">
+        <div class="review-avatar">М</div>
+        <div>
+          <div class="review-name">Михаил В.</div>
+          <div class="review-role">Дом 280 м², Новая Рига</div>
         </div>
-    </section>
-    <script>
-        const observer = new IntersectionObserver((entries) => { entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('active'); }); }, { threshold: 0.1 });
-        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-    </script>
+      </div>
+    </div>
+    <div class="review reveal">
+      <div class="review-text">«Отдельная благодарность дизайнеру — попала в наш вкус с первого раза. Дом получился именно таким, как мы мечтали.»</div>
+      <div class="review-author">
+        <div class="review-avatar">Е</div>
+        <div>
+          <div class="review-name">Елена С.</div>
+          <div class="review-role">Вилла 600 м², Рублёвка</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="form-section" id="contact">
+  <div class="form-wrap reveal">
+    <div class="section-tag" style="color:var(--accent);">Контакты</div>
+    <h2>Обсудить проект</h2>
+    <p>Оставьте заявку — перезвоним в течение 15 минут и ответим на все вопросы.</p>
+    <form action="https://formsubmit.co/youkku268@gmail.com" method="POST">
+      <input type="hidden" name="_subject" value="Заявка с AURA Estate">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="text" name="Имя" placeholder="Ваше имя" required>
+      <input type="tel" name="Телефон" placeholder="Телефон" required>
+      <input type="text" name="Площадь" placeholder="Площадь дома (м²)">
+      <select name="Бюджет">
+        <option value="">Бюджет</option>
+        <option>до 15 млн ₽</option>
+        <option>15–30 млн ₽</option>
+        <option>30–60 млн ₽</option>
+        <option>более 60 млн ₽</option>
+      </select>
+      <button type="submit">Отправить заявку</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="logo">AURA <span style="color:var(--accent);">ESTATE</span></div>
+  <p>г. Москва, ул. Примерная, 1 · +7 (999) 000-00-00</p>
+  <p>© 2026 AURA Estate. Все права защищены.</p>
+  <p style="margin-top:20px; font-size:12px; color:#555;">Демо-сайт для портфолио · <a href="https://youkku268-ship-it.github.io/portfolio/">esentyq</a></p>
+</footer>
+
+<script>
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('active'); obs.unobserve(e.target); } });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+// smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const id = a.getAttribute('href');
+    if (id.length > 1) { e.preventDefault(); document.querySelector(id)?.scrollIntoView({ behavior:'smooth' }); }
+  });
+});
+</script>
 </body>
 </html>
