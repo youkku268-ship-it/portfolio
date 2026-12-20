@@ -1,72 +1,350 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NOIR — Ресторан и Бар</title>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400&display=swap');
-        :root { --bg: #0A0A0A; --text: #EAEAEA; --gold: #D4AF37; --muted: #666; }
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; }
-        .reveal { opacity: 0; transform: translateY(30px); transition: 1s ease; }
-        .reveal.active { opacity: 1; transform: translateY(0); }
-        
-        .hero { height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; background: linear-gradient(rgba(10,10,10,0.7), rgba(10,10,10,0.9)), url('https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?q=80&w=2000&auto=format&fit=crop') center/cover; }
-        .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(60px, 10vw, 140px); letter-spacing: 10px; color: var(--gold); margin-bottom: 20px; }
-        .hero p { text-transform: uppercase; letter-spacing: 5px; font-size: 14px; color: var(--muted); }
-        
-        .section { padding: 120px 5%; max-width: 1200px; margin: 0 auto; }
-        .menu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; }
-        .menu-item { border-bottom: 1px solid #222; padding: 25px 0; display: flex; justify-content: space-between; align-items: baseline; }
-        .menu-item h4 { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 400; }
-        .menu-item span { color: var(--gold); font-family: 'Playfair Display', serif; font-size: 20px; }
-        
-        .booking { background: #111; padding: 100px 5%; text-align: center; border-top: 1px solid #222; }
-        .booking h2 { font-family: 'Playfair Display', serif; font-size: 48px; color: var(--gold); margin-bottom: 40px; }
-        .form-inline { display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; max-width: 800px; margin: 0 auto; }
-        input { padding: 15px 25px; background: #000; border: 1px solid #333; color: #fff; outline: none; font-family: 'Inter', sans-serif; }
-        input:focus { border-color: var(--gold); }
-        button { padding: 15px 40px; background: var(--gold); color: #000; border: none; font-weight: bold; cursor: pointer; text-transform: uppercase; letter-spacing: 2px; transition: 0.3s; }
-        button:hover { background: #fff; }
-        @media(max-width: 768px) { .menu-grid { grid-template-columns: 1fr; } .form-inline { flex-direction: column; } }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOIR — Ресторан и Бар</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500&display=swap');
+:root { --bg:#0A0A0A; --bg2:#111; --text:#EAEAEA; --gold:#D4AF37; --muted:#666; --border:#1F1F1F; }
+* { box-sizing:border-box; margin:0; padding:0; }
+body { background:var(--bg); color:var(--text); font-family:'Inter',sans-serif; line-height:1.7; overflow-x:hidden; }
+h1,h2,h3,h4 { font-family:'Playfair Display',serif; }
+.reveal { opacity:0; transform:translateY(30px); transition:1s cubic-bezier(0.16,1,0.3,1); }
+.reveal.active { opacity:1; transform:translateY(0); }
+
+/* HEADER */
+header { position:absolute; top:0; width:100%; padding:28px 5%; display:flex; justify-content:space-between; align-items:center; z-index:10; }
+.logo { font-family:'Playfair Display',serif; font-size:24px; color:var(--gold); letter-spacing:6px; }
+.nav { display:flex; gap:36px; }
+.nav a { color:#ccc; text-decoration:none; font-size:12px; letter-spacing:3px; text-transform:uppercase; transition:0.3s; }
+.nav a:hover { color:var(--gold); }
+.header-btn { color:var(--gold); border:1px solid var(--gold); padding:10px 22px; text-decoration:none; font-size:11px; letter-spacing:3px; text-transform:uppercase; transition:0.3s; }
+.header-btn:hover { background:var(--gold); color:#000; }
+
+/* HERO */
+.hero { height:100vh; min-height:680px; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; background:linear-gradient(rgba(10,10,10,0.65), rgba(10,10,10,0.85)), url('https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?q=80&w=2000&auto=format&fit=crop') center/cover; padding:0 5%; }
+.hero h1 { font-size:clamp(80px,14vw,200px); letter-spacing:12px; color:var(--gold); font-weight:400; line-height:1; margin-bottom:20px; }
+.hero-sub { font-size:13px; letter-spacing:8px; text-transform:uppercase; color:#aaa; margin-bottom:40px; }
+.hero-desc { font-size:17px; color:#ccc; max-width:520px; margin-bottom:48px; font-weight:300; }
+.btn { display:inline-block; background:var(--gold); color:#000; padding:16px 42px; text-decoration:none; font-size:12px; letter-spacing:3px; text-transform:uppercase; transition:0.3s; border:none; cursor:pointer; font-family:'Inter',sans-serif; }
+.btn:hover { background:#fff; }
+
+/* SECTION */
+.section { padding:120px 5%; max-width:1300px; margin:0 auto; }
+.section-tag { font-size:11px; letter-spacing:4px; text-transform:uppercase; color:var(--gold); margin-bottom:14px; }
+.section-title { font-size:clamp(38px,5vw,64px); font-weight:400; margin-bottom:24px; line-height:1.15; }
+.section-desc { font-size:16px; color:#999; max-width:600px; margin-bottom:60px; }
+
+/* ABOUT */
+.about { display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center; }
+.about-img { height:600px; background:url('https://images.unsplash.com/photo-1544148103-0773bf10d330?q=80&w=1000&auto=format&fit=crop') center/cover; }
+.about-text p { margin-bottom:20px; color:#bbb; }
+.about-quote { font-family:'Playfair Display',serif; font-size:26px; font-style:italic; color:var(--gold); border-left:2px solid var(--gold); padding-left:24px; margin:32px 0; }
+
+/* MENU */
+.menu-tabs { display:flex; gap:32px; margin-bottom:40px; border-bottom:1px solid var(--border); padding-bottom:16px; }
+.menu-tab { font-family:'Playfair Display',serif; font-size:18px; color:var(--muted); cursor:pointer; padding-bottom:16px; margin-bottom:-16px; border-bottom:2px solid transparent; transition:0.3s; }
+.menu-tab.active, .menu-tab:hover { color:var(--gold); border-bottom-color:var(--gold); }
+.menu-grid { display:grid; grid-template-columns:1fr 1fr; gap:60px; }
+.menu-item { border-bottom:1px dashed #333; padding:22px 0; display:flex; justify-content:space-between; align-items:baseline; gap:20px; }
+.menu-item h4 { font-size:20px; font-weight:400; color:#fff; margin-bottom:4px; }
+.menu-item .desc { font-size:13px; color:#777; }
+.menu-item .price { font-family:'Playfair Display',serif; font-size:22px; color:var(--gold); white-space:nowrap; }
+
+/* GALLERY */
+.gallery { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
+.gallery-item { aspect-ratio:1; overflow:hidden; cursor:pointer; position:relative; }
+.gallery-item img { width:100%; height:100%; object-fit:cover; transition:0.6s; filter:brightness(0.85); }
+.gallery-item:hover img { transform:scale(1.08); filter:brightness(1); }
+.gallery-item::after { content:''; position:absolute; inset:0; border:1px solid transparent; transition:0.4s; }
+.gallery-item:hover::after { border-color:var(--gold); inset:12px; }
+
+/* CHEF */
+.chef { background:var(--bg2); padding:120px 5%; }
+.chef-wrap { max-width:1100px; margin:0 auto; display:grid; grid-template-columns:0.9fr 1.1fr; gap:80px; align-items:center; }
+.chef-img { height:600px; background:url('https://images.unsplash.com/photo-1577219491135-ce391730fb2c?q=80&w=1000&auto=format&fit=crop') center/cover; filter:grayscale(100%); }
+.chef-text h3 { font-size:36px; margin-bottom:16px; }
+.chef-text .role { font-size:12px; letter-spacing:3px; text-transform:uppercase; color:var(--gold); margin-bottom:24px; }
+.chef-text p { color:#aaa; margin-bottom:20px; }
+
+/* EVENTS */
+.events-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+.event-card { background:var(--bg2); border:1px solid var(--border); padding:40px 32px; transition:0.3s; }
+.event-card:hover { border-color:var(--gold); transform:translateY(-4px); }
+.event-card h3 { font-size:24px; color:var(--gold); margin-bottom:16px; font-weight:400; }
+.event-card p { font-size:14px; color:#999; margin-bottom:20px; }
+.event-card .price { font-family:'Playfair Display',serif; font-size:20px; color:#fff; }
+
+/* REVIEWS */
+.reviews-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:40px; }
+.review { border-left:2px solid var(--gold); padding-left:28px; }
+.review-text { font-family:'Playfair Display',serif; font-size:20px; font-style:italic; color:#ddd; margin-bottom:20px; line-height:1.6; }
+.review-author { font-size:13px; color:var(--gold); letter-spacing:2px; text-transform:uppercase; }
+
+/* BOOKING */
+.booking { background:var(--bg2); padding:120px 5%; text-align:center; }
+.booking-wrap { max-width:800px; margin:0 auto; }
+.booking h2 { font-size:clamp(40px,5vw,64px); color:var(--gold); margin-bottom:20px; font-weight:400; }
+.booking p { color:#999; margin-bottom:48px; font-size:16px; }
+.form-inline { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-bottom:24px; }
+.form-inline input, .form-inline select { padding:16px 20px; background:#000; border:1px solid #333; color:#fff; font-family:'Inter',sans-serif; font-size:14px; outline:none; transition:0.2s; }
+.form-inline input:focus, .form-inline select:focus { border-color:var(--gold); }
+.form-inline button { grid-column:1 / -1; padding:18px; background:var(--gold); color:#000; border:none; font-size:13px; letter-spacing:3px; text-transform:uppercase; cursor:pointer; font-family:'Inter',sans-serif; transition:0.3s; }
+.form-inline button:hover { background:#fff; }
+
+/* FOOTER */
+footer { padding:60px 5%; text-align:center; border-top:1px solid var(--border); }
+footer .logo { margin-bottom:20px; }
+footer p { font-size:13px; color:#666; margin-bottom:8px; }
+footer a { color:var(--gold); text-decoration:none; }
+
+@media (max-width:900px) {
+  .nav { display:none; }
+  .about, .chef-wrap { grid-template-columns:1fr; gap:40px; }
+  .about-img, .chef-img { height:400px; }
+  .menu-grid { grid-template-columns:1fr; gap:20px; }
+  .gallery { grid-template-columns:repeat(2,1fr); }
+  .events-grid, .reviews-grid { grid-template-columns:1fr; }
+  .form-inline { grid-template-columns:1fr; }
+  .menu-tabs { overflow-x:auto; gap:20px; }
+}
+</style>
 </head>
 <body>
-    <section class="hero reveal">
-        <div>
-            <h1>NOIR</h1>
-            <p>Restaurant & Bar</p>
-        </div>
-    </section>
-    <section class="section">
-        <div class="menu-grid">
-            <div class="reveal">
-                <h3 style="font-family:'Playfair Display'; font-size:36px; margin-bottom:30px; color:var(--gold);">Авторские закуски</h3>
-                <div class="menu-item"><h4>Тартар из мраморной говядины</h4><span>1 200 ₽</span></div>
-                <div class="menu-item"><h4>Устрицы Fine de Claire</h4><span>800 ₽</span></div>
-                <div class="menu-item"><h4>Севиче из сибаса</h4><span>950 ₽</span></div>
-            </div>
-            <div class="reveal" style="transition-delay: 0.2s;">
-                <h3 style="font-family:'Playfair Display'; font-size:36px; margin-bottom:30px; color:var(--gold);">Горячее</h3>
-                <div class="menu-item"><h4>Стейк Рибай (400г)</h4><span>3 500 ₽</span></div>
-                <div class="menu-item"><h4>Чилийский сибас</h4><span>2 100 ₽</span></div>
-                <div class="menu-item"><h4>Трюфельная паста</h4><span>1 800 ₽</span></div>
-            </div>
-        </div>
-    </section>
-    <section class="booking reveal">
-        <h2>Забронировать столик</h2>
-        <form action="https://formsubmit.co/youkku268@gmail.com" method="POST" class="form-inline">
-            <input type="text" name="Имя" placeholder="Ваше имя" required>
-            <input type="tel" name="Телефон" placeholder="Телефон" required>
-            <input type="date" name="Дата" required>
-            <button type="submit">Забронировать</button>
-        </form>
-    </section>
-    <script>
-        const observer = new IntersectionObserver((entries) => { entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('active'); }); }, { threshold: 0.1 });
-        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-    </script>
+
+<header>
+  <div class="logo">NOIR</div>
+  <nav class="nav">
+    <a href="#about">О ресторане</a>
+    <a href="#menu">Меню</a>
+    <a href="#gallery">Галерея</a>
+    <a href="#chef">Шеф</a>
+    <a href="#booking">Бронь</a>
+  </nav>
+  <a href="#booking" class="header-btn">Забронировать</a>
+</header>
+
+<section class="hero">
+  <h1>NOIR</h1>
+  <div class="hero-sub">Restaurant & Bar · Москва</div>
+  <p class="hero-desc">Авторская кухня, редкие вина и атмосфера ночного города. Ресторан, в который возвращаются.</p>
+  <a href="#booking" class="btn">Забронировать столик</a>
+</section>
+
+<section class="section" id="about">
+  <div class="about reveal">
+    <div class="about-img"></div>
+    <div class="about-text">
+      <div class="section-tag">О ресторане</div>
+      <h2 class="section-title">Ночь,<br>вкус и<br>атмосфера</h2>
+      <p>NOIR — это ресторан для тех, кто ценит детали. Мы создали пространство, где каждая деталь работает на впечатление: свет, звук, посуда, сервис.</p>
+      <p>Кухня — авторская, сезонная. Мы работаем с локальными фермерами, сами печём хлеб, делаем пасты и десерты.</p>
+      <div class="about-quote">«Еда — это искусство, а ресторан — его галерея»</div>
+      <p>Барная карта — более 200 позиций: редкие вина, крепкий алкоголь, авторские коктейли. Сомелье поможет подобрать пару к каждому блюду.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="menu" style="background:#0D0D0D; max-width:none; padding-left:5%; padding-right:5%;">
+  <div class="reveal" style="max-width:1300px; margin:0 auto;">
+    <div class="section-tag">Меню</div>
+    <h2 class="section-title">Кухня</h2>
+    <p class="section-desc">Сезонное меню, обновляется каждый месяц. Все блюда готовятся с нуля.</p>
+
+    <div class="menu-tabs">
+      <div class="menu-tab active" onclick="switchMenu('starters', this)">Закуски</div>
+      <div class="menu-tab" onclick="switchMenu('main', this)">Горячее</div>
+      <div class="menu-tab" onclick="switchMenu('dessert', this)">Десерты</div>
+      <div class="menu-tab" onclick="switchMenu('wine', this)">Винная карта</div>
+    </div>
+
+    <div id="menu-starters" class="menu-grid">
+      <div>
+        <div class="menu-item"><div><h4>Тартар из мраморной говядины</h4><div class="desc">каперсы, анчоусы, желток, чипсы из пармезана</div></div><div class="price">1 200 ₽</div></div>
+        <div class="menu-item"><div><h4>Устрицы Fine de Claire</h4><div class="desc">6 шт · лимон, соус миньонет</div></div><div class="price">1 800 ₽</div></div>
+        <div class="menu-item"><div><h4>Севиче из сибаса</h4><div class="desc">лайм, кинза, красный лук, перец чили</div></div><div class="price">950 ₽</div></div>
+        <div class="menu-item"><div><h4>Карпаччо из тунца</h4><div class="desc">цитрус, кунжут, микрозелень</div></div><div class="price">1 100 ₽</div></div>
+      </div>
+      <div>
+        <div class="menu-item"><div><h4>Паштет из куриной печени</h4><div class="desc">бриошь, вишня, порто</div></div><div class="price">850 ₽</div></div>
+        <div class="menu-item"><div><h4>Салат с камчатским крабом</h4><div class="desc">авокадо, цитрусовая заправка, икра</div></div><div class="price">1 600 ₽</div></div>
+        <div class="menu-item"><div><h4>Крудо из гребешка</h4><div class="desc">зелёное яблоко, оливковое масло, юзу</div></div><div class="price">1 400 ₽</div></div>
+        <div class="menu-item"><div><h4>Рыбная тарелка</h4><div class="desc">слабосолёная рыба, севиче, устрицы</div></div><div class="price">2 800 ₽</div></div>
+      </div>
+    </div>
+
+    <div id="menu-main" class="menu-grid" style="display:none;">
+      <div>
+        <div class="menu-item"><div><h4>Стейк Рибай</h4><div class="desc">400 г · зерновой откорм, соус чимичурри</div></div><div class="price">3 500 ₽</div></div>
+        <div class="menu-item"><div><h4>Чилийский сибас</h4><div class="desc">на гриле, овощи, лимон, соус бер-блан</div></div><div class="price">2 100 ₽</div></div>
+        <div class="menu-item"><div><h4>Трюфельная паста</h4><div class="desc">тальолини, свежий трюфель, пармезан</div></div><div class="price">1 800 ₽</div></div>
+        <div class="menu-item"><div><h4>Утиная грудка</h4><div class="desc">конфи, ягодный соус, овощи на гриле</div></div><div class="price">2 400 ₽</div></div>
+      </div>
+      <div>
+        <div class="menu-item"><div><h4>Каре ягнёнка</h4><div class="desc">на гриле, мятный соус, печёные овощи</div></div><div class="price">2 800 ₽</div></div>
+        <div class="menu-item"><div><h4>Ризотто с белыми грибами</h4><div class="desc">карнароли, белый трюфель, пармезан</div></div><div class="price">1 700 ₽</div></div>
+        <div class="menu-item"><div><h4>Дорадо в соли</h4><div class="desc">целиком, с лимоном и тимьяном</div></div><div class="price">2 600 ₽</div></div>
+        <div class="menu-item"><div><h4>Лосось на углях</h4><div class="desc">спаржа, сливочный соус, икра</div></div><div class="price">2 200 ₽</div></div>
+      </div>
+    </div>
+
+    <div id="menu-dessert" class="menu-grid" style="display:none;">
+      <div>
+        <div class="menu-item"><div><h4>Фондан с малиной</h4><div class="desc">горячий шоколадный фондан, мороженое</div></div><div class="price">850 ₽</div></div>
+        <div class="menu-item"><div><h4>Тирамису</h4><div class="desc">классический, с домашним савоярди</div></div><div class="price">750 ₽</div></div>
+        <div class="menu-item"><div><h4>Тарт с лимоном</h4><div class="desc">песочное тесто, лимонный курд, меренга</div></div><div class="price">700 ₽</div></div>
+      </div>
+      <div>
+        <div class="menu-item"><div><h4>Сорбеты</h4><div class="desc">3 вида на выбор · манго, малина, лимон</div></div><div class="price">600 ₽</div></div>
+        <div class="menu-item"><div><h4>Профитроли</h4><div class="desc">заварное тесто, ванильный крем, шоколад</div></div><div class="price">750 ₽</div></div>
+        <div class="menu-item"><div><h4>Сырная тарелка</h4><div class="desc">5 видов сыра · мёд, орехи, варенье</div></div><div class="price">1 200 ₽</div></div>
+      </div>
+    </div>
+
+    <div id="menu-wine" class="menu-grid" style="display:none;">
+      <div>
+        <div class="menu-item"><div><h4>Шабли Premier Cru</h4><div class="desc">Франция · 2020 · бут. 750 мл</div></div><div class="price">8 500 ₽</div></div>
+        <div class="menu-item"><div><h4>Бароло Riserva</h4><div class="desc">Италия · 2017 · бут. 750 мл</div></div><div class="price">14 000 ₽</div></div>
+        <div class="menu-item"><div><h4>Шампанское Dom Pérignon</h4><div class="desc">Франция · 2013 · бут. 750 мл</div></div><div class="price">32 000 ₽</div></div>
+      </div>
+      <div>
+        <div class="menu-item"><div><h4>Саке Junmai Daiginjo</h4><div class="desc">Япония · бут. 720 мл</div></div><div class="price">6 000 ₽</div></div>
+        <div class="menu-item"><div><h4>Виски Macallan 18</h4><div class="desc">Шотландия · 43% · 50 мл</div></div><div class="price">4 500 ₽</div></div>
+        <div class="menu-item"><div><h4>Коньяк Hennessy XO</h4><div class="desc">Франция · 40% · 50 мл</div></div><div class="price">2 800 ₽</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="gallery" style="max-width:none; padding-left:0; padding-right:0;">
+  <div class="reveal" style="text-align:center; margin-bottom:60px;">
+    <div class="section-tag">Галерея</div>
+    <h2 class="section-title">Атмосфера</h2>
+  </div>
+  <div class="gallery">
+    <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=800&auto=format&fit=crop" alt=""></div>
+    <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=800&auto=format&fit=crop" alt=""></div>
+    <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?q=80&w=800&auto=format&fit=crop" alt=""></div>
+    <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?q=80&w=800&auto=format&fit=crop" alt=""></div>
+    <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1466978913421-dad2ebd01d17?q=80&w=800&auto=format&fit=crop" alt=""></div>
+    <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?q=80&w=800&auto=format&fit=crop" alt=""></div>
+    <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1424847651672-bf20a4b0982b?q=80&w=800&auto=format&fit=crop" alt=""></div>
+    <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?q=80&w=800&auto=format&fit=crop" alt=""></div>
+  </div>
+</section>
+
+<section class="chef" id="chef">
+  <div class="chef-wrap reveal">
+    <div class="chef-img"></div>
+    <div class="chef-text">
+      <div class="section-tag">Шеф-повар</div>
+      <h3>Алексей Морозов</h3>
+      <div class="role">14 лет опыта · Европа, Азия, Россия</div>
+      <p>Работал в ресторанах Мишлен в Париже и Копенгагене. Вернулся в Москву, чтобы создать ресторан, в котором кухня — это не набор блюд, а история.</p>
+      <p>Философия Алексея — сезонность, локальные продукты и уважение к традициям. Каждое блюдо — баланс вкуса, текстуры и подачи.</p>
+      <p>«Хороший ресторан — это когда гость возвращается не за блюдом, а за ощущением».</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="reveal">
+    <div class="section-tag">Мероприятия</div>
+    <h2 class="section-title">Приватные события</h2>
+    <p class="section-desc">Закрытые ужины, дни рождения, корпоративы. Под ключ — от меню до декора.</p>
+  </div>
+  <div class="events-grid">
+    <div class="event-card reveal">
+      <h3>Приватный ужин</h3>
+      <p>Отдельный зал на 10-15 персон. Индивидуальное меню от шефа, сомелье, свой официант.</p>
+      <div class="price">от 80 000 ₽</div>
+    </div>
+    <div class="event-card reveal">
+      <h3>День рождения</h3>
+      <p>Организация праздника: декор, торт, программа. До 40 гостей.</p>
+      <div class="price">от 150 000 ₽</div>
+    </div>
+    <div class="event-card reveal">
+      <h3>Корпоратив</h3>
+      <p>Весь ресторан в вашем распоряжении. Авторская программа, DJ, кейтеринг.</p>
+      <div class="price">от 300 000 ₽</div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="reveal">
+    <div class="section-tag">Отзывы</div>
+    <h2 class="section-title">Гости о нас</h2>
+  </div>
+  <div class="reviews-grid">
+    <div class="review reveal">
+      <div class="review-text">«Лучший ресторан в Москве по соотношению кухни, сервиса и атмосферы. Были несколько раз — каждый раз новый опыт».</div>
+      <div class="review-author">— Елена М.</div>
+    </div>
+    <div class="review reveal">
+      <div class="review-text">«Барная карта — отдельная история. Сомелье подобрал вино, о котором мы даже не слышали. Идеально».</div>
+      <div class="review-author">— Андрей П.</div>
+    </div>
+    <div class="review reveal">
+      <div class="review-text">«Отмечали день рождения. Всё было сделано на высшем уровне, гости до сих пор вспоминают».</div>
+      <div class="review-author">— Ольга В.</div>
+    </div>
+    <div class="review reveal">
+      <div class="review-text">«Шеф — гений. Тартар и устрицы — лучшие в городе. Обязательно вернёмся».</div>
+      <div class="review-author">— Дмитрий С.</div>
+    </div>
+  </div>
+</section>
+
+<section class="booking" id="booking">
+  <div class="booking-wrap reveal">
+    <h2>Забронировать столик</h2>
+    <p>Оставьте заявку — перезвоним в течение 10 минут и подтвердим бронь.</p>
+    <form action="https://formsubmit.co/youkku268@gmail.com" method="POST" class="form-inline">
+      <input type="hidden" name="_subject" value="Бронь NOIR">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="text" name="Имя" placeholder="Ваше имя" required>
+      <input type="tel" name="Телефон" placeholder="Телефон" required>
+      <input type="date" name="Дата" required>
+      <input type="time" name="Время" required>
+      <select name="Гостей">
+        <option value="">Кол-во гостей</option>
+        <option>2</option><option>3</option><option>4</option><option>5-8</option><option>8+</option>
+      </select>
+      <input type="text" name="Комментарий" placeholder="Пожелания (по желанию)">
+      <button type="submit">Забронировать</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="logo">NOIR</div>
+  <p>г. Москва, ул. Пречистенка, 12 · +7 (495) 000-00-00</p>
+  <p>Пн-Чт 18:00-02:00 · Пт-Сб 18:00-04:00 · Вс выходной</p>
+  <p style="margin-top:20px; font-size:12px;">Демо-сайт для портфолио · <a href="https://youkku268-ship-it.github.io/portfolio/">esentyq</a></p>
+</footer>
+
+<script>
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('active'); obs.unobserve(e.target); } });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+function switchMenu(key, el) {
+  document.querySelectorAll('.menu-grid').forEach(g => g.style.display = 'none');
+  document.getElementById('menu-' + key).style.display = 'grid';
+  document.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+}
+
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const id = a.getAttribute('href');
+    if (id.length > 1) { e.preventDefault(); document.querySelector(id)?.scrollIntoView({ behavior:'smooth' }); }
+  });
+});
+</script>
 </body>
 </html>
