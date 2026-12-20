@@ -1,221 +1,267 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Портфолио — Веб-разработчик</title>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
-        :root {
-            --bg: #0A0A0A; --card: #141414; --card-hover: #1C1C1C;
-            --border: #262626; --text: #F5F5F5; --text-muted: #A3A3A3; --accent: #3B82F6;
-        }
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { background-color: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; line-height: 1.6; -webkit-font-smoothing: antialiased; }
-        .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Портфолио — Веб-разработчик</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+:root {
+  --bg:#0A0A0A; --card:#141414; --card-hover:#1C1C1C; --border:#262626;
+  --text:#F5F5F5; --text-muted:#A3A3A3; --accent:#3B82F6;
+}
+* { box-sizing:border-box; margin:0; padding:0; }
+body { background:var(--bg); color:var(--text); font-family:'Inter',sans-serif; line-height:1.6; -webkit-font-smoothing:antialiased; }
+.container { max-width:1200px; margin:0 auto; padding:0 24px; }
 
-        header { min-height: 60vh; display: flex; flex-direction: column; justify-content: center; position: relative; padding-top: 40px; }
-        .badge { display: inline-block; background: rgba(59, 130, 246, 0.1); color: var(--accent); padding: 6px 16px; border-radius: 20px; font-size: 14px; font-weight: 600; margin-bottom: 20px; border: 1px solid rgba(59, 130, 246, 0.2); width: fit-content; }
-        h1 { font-size: clamp(40px, 6vw, 72px); font-weight: 800; line-height: 1.1; letter-spacing: -2px; margin-bottom: 20px; }
-        h1 span { color: var(--text-muted); }
-        .hero-desc { font-size: 20px; color: var(--text-muted); max-width: 600px; margin-bottom: 40px; }
+header { padding:80px 0 50px; }
+.badge { display:inline-block; background:rgba(59,130,246,0.1); color:var(--accent); padding:6px 16px; border-radius:20px; font-size:14px; font-weight:600; margin-bottom:20px; border:1px solid rgba(59,130,246,0.2); }
+h1 { font-size:clamp(40px,6vw,68px); font-weight:800; line-height:1.05; letter-spacing:-2px; margin-bottom:20px; }
+h1 span { color:var(--text-muted); }
+.hero-desc { font-size:19px; color:var(--text-muted); max-width:620px; margin-bottom:32px; }
+.contact-links { display:flex; gap:12px; flex-wrap:wrap; margin-bottom:36px; }
+.btn { background:var(--text); color:var(--bg); padding:13px 26px; border-radius:8px; font-weight:600; text-decoration:none; transition:0.2s; font-size:15px; }
+.btn:hover { background:#D4D4D4; transform:translateY(-2px); }
+.btn-outline { background:transparent; color:var(--text); border:1px solid var(--border); }
+.btn-outline:hover { background:var(--card); border-color:var(--text-muted); }
 
-        .contact-links { display: flex; gap: 15px; flex-wrap: wrap; }
-        .btn { background: var(--text); color: var(--bg); padding: 14px 28px; border-radius: 8px; font-weight: 600; text-decoration: none; transition: 0.2s; border: none; cursor: pointer; font-size: 16px; }
-        .btn:hover { background: #D4D4D4; transform: translateY(-2px); }
-        .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
-        .btn-outline:hover { background: var(--card); border-color: var(--text-muted); }
+.skills { display:flex; gap:10px; flex-wrap:wrap; }
+.skill-tag { background:var(--card); border:1px solid var(--border); padding:7px 14px; border-radius:8px; font-size:13px; color:var(--text-muted); font-weight:500; }
 
-        /* ЖИВАЯ СТАТИСТИКА */
-        .live-stats {
-            background: var(--card); border: 1px solid var(--border); border-radius: 16px;
-            padding: 24px; margin: 40px 0;
-            display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 20px;
-            animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
-        }
-        @keyframes fadeInUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
-        .ls-item .ls-label { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; font-weight: 600; }
-        .ls-item .ls-num { font-size: 28px; font-weight: 800; color: var(--accent); line-height: 1.1; }
-        .ls-item .ls-num.muted { color: var(--text); }
-        .ls-item .ls-link { font-size: 14px; font-weight: 700; margin-top: 8px; }
-        .ls-item .ls-link a { color: var(--accent); text-decoration: none; }
-        .ls-item .ls-link a:hover { text-decoration: underline; }
+.projects { padding:20px 0 60px; }
+.section-title { font-size:28px; font-weight:700; margin-bottom:8px; }
+.section-sub { color:var(--text-muted); margin-bottom:40px; font-size:15px; }
 
-        .skills { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 80px; }
-        .skill-tag { background: var(--card); border: 1px solid var(--border); padding: 8px 16px; border-radius: 8px; font-size: 14px; color: var(--text-muted); font-weight: 500; }
+.showcase { display:grid; grid-template-columns:0.85fr 1.15fr; gap:36px; align-items:center; padding:36px 0; border-bottom:1px solid var(--border); }
+.showcase:last-child { border-bottom:none; }
+.showcase:nth-child(even) .preview-col { order:-1; }
+.info-col .category { font-size:11px; text-transform:uppercase; letter-spacing:1.2px; color:var(--accent); font-weight:700; margin-bottom:10px; display:block; }
+.info-col h3 { font-size:28px; font-weight:700; margin-bottom:12px; letter-spacing:-0.5px; }
+.info-col p { color:var(--text-muted); font-size:14px; margin-bottom:20px; max-width:400px; }
+.view-btn { display:inline-flex; align-items:center; gap:8px; font-size:13px; font-weight:700; color:var(--text); text-decoration:none; padding:10px 18px; border:1px solid var(--border); border-radius:8px; transition:0.2s; background:var(--card); }
+.view-btn:hover { border-color:var(--accent); color:var(--accent); transform:translateY(-1px); }
 
-        .section-title { font-size: 32px; font-weight: 700; margin-bottom: 40px; border-bottom: 1px solid var(--border); padding-bottom: 20px; }
-        .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px; margin-bottom: 100px; }
-        .project-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 30px; text-decoration: none; color: var(--text); transition: 0.3s; display: flex; flex-direction: column; justify-content: space-between; min-height: 220px; position: relative; overflow: hidden; }
-        .project-card:hover { border-color: var(--accent); transform: translateY(-5px); box-shadow: 0 10px 30px rgba(59, 130, 246, 0.1); background: var(--card-hover); }
+.preview-col a.preview-link { display:block; text-decoration:none; color:inherit; }
+.browser-frame { background:#1A1A1A; border:1px solid var(--border); border-radius:12px; overflow:hidden; box-shadow:0 20px 60px rgba(0,0,0,0.5); transition:transform 0.4s cubic-bezier(0.16,1,0.3,1), border-color 0.3s; }
+.preview-link:hover .browser-frame { transform:translateY(-6px); border-color:var(--accent); box-shadow:0 28px 70px rgba(59,130,246,0.15); }
+.browser-top { height:34px; display:flex; align-items:center; gap:7px; padding:0 14px; background:#202020; border-bottom:1px solid var(--border); }
+.dot { width:9px; height:9px; border-radius:50%; background:#3a3a3a; }
+.browser-url { margin-left:10px; font-size:10px; color:var(--text-muted); background:#141414; padding:3px 10px; border-radius:6px; flex:1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:75%; }
+.iframe-wrap { position:relative; width:100%; aspect-ratio:16 / 10; overflow:hidden; background:#0d0d0d; }
+.iframe-wrap iframe { position:absolute; top:0; left:0; width:1440px; height:900px; border:0; pointer-events:none; transform-origin:top left; background:#0d0d0d; }
 
-        .project-category { font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: var(--accent); font-weight: 700; margin-bottom: 15px; display: block; }
-        .project-title { font-size: 22px; font-weight: 700; margin-bottom: 10px; }
-        .project-desc { font-size: 14px; color: var(--text-muted); margin-bottom: 20px; }
-        .project-link { font-size: 14px; font-weight: 600; color: var(--text); display: flex; align-items: center; gap: 8px; margin-top: auto; }
+footer { border-top:1px solid var(--border); padding:36px 0; text-align:center; color:var(--text-muted); font-size:13px; }
+footer a { color:var(--accent); text-decoration:none; }
+footer a:hover { text-decoration:underline; }
 
-        footer { border-top: 1px solid var(--border); padding: 40px 0; text-align: center; color: var(--text-muted); font-size: 14px; }
-        footer a { color: var(--accent); text-decoration: none; }
-        footer a:hover { text-decoration: underline; }
-        .footer-links { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin-bottom: 12px; }
-
-        @media (max-width: 768px) {
-            header { min-height: 50vh; padding-top: 40px; }
-            .projects-grid { grid-template-columns: 1fr; }
-            .live-stats { padding: 20px; gap: 16px; }
-            .ls-item .ls-num { font-size: 22px; }
-        }
-    </style>
+@media (max-width:900px) {
+  .showcase { grid-template-columns:1fr; gap:20px; padding:28px 0; }
+  .showcase:nth-child(even) .preview-col { order:0; }
+  .info-col h3 { font-size:24px; }
+  header { padding:50px 0 40px; }
+}
+</style>
 </head>
 <body>
-    <div class="container">
-        <header>
-            <div class="badge">Доступен для новых проектов</div>
-            <h1>Портфолио.<br><span>Веб-разработчик.</span></h1>
-            <p class="hero-desc">Создаю современные, быстрые и конверсионные сайты для бизнеса. От простых лендингов до сложных каталогов с интеграцией форм заявок.</p>
+<div class="container">
+  <header>
+    <div class="badge">Доступен для новых проектов</div>
+    <h1>Портфолио.<br><span>Веб-разработчик.</span></h1>
+    <p class="hero-desc">Создаю современные, быстрые и конверсионные сайты для бизнеса. От простых лендингов до сложных каталогов с интеграцией форм заявок.</p>
+    <div class="contact-links">
+      <a href="https://t.me/esentyq" class="btn" target="_blank">@esentyq</a>
+      <a href="https://wa.me/89822154096" class="btn btn-outline" target="_blank">WhatsApp</a>
+    </div>
+    <div class="skills">
+      <div class="skill-tag">HTML5 / CSS3</div>
+      <div class="skill-tag">Адаптивная верстка</div>
+      <div class="skill-tag">JavaScript</div>
+      <div class="skill-tag">Интеграция форм</div>
+      <div class="skill-tag">Дизайн под ключ</div>
+      <div class="skill-tag">Python (автоматизация)</div>
+    </div>
+  </header>
 
-            <div class="contact-links">
-                <a href="https://t.me/esentyq" class="btn" target="_blank">@esentyq</a>
-                <a href="https://wa.me/89822154096" class="btn btn-outline" target="_blank">WhatsApp</a>
-                <a href="tools.html" class="btn btn-outline">Инструменты</a>
-            </div>
+  <section class="projects">
+    <h2 class="section-title">Избранные работы</h2>
+    <p class="section-sub">Живые превью. Можно листать прямо здесь или открыть сайт целиком.</p>
 
-            <!-- ЖИВАЯ СТАТИСТИКА -->
-            <div class="live-stats" id="liveStats">
-                <div class="ls-item">
-                    <div class="ls-label">Лидов в базе</div>
-                    <div class="ls-num" id="lsTotal">—</div>
-                </div>
-                <div class="ls-item">
-                    <div class="ls-label">Городов</div>
-                    <div class="ls-num muted" id="lsCities">—</div>
-                </div>
-                <div class="ls-item">
-                    <div class="ls-label">Ниш</div>
-                    <div class="ls-num muted" id="lsNiches">—</div>
-                </div>
-                <div class="ls-item">
-                    <div class="ls-label">Мой инструмент</div>
-                    <div class="ls-link"><a href="tools.html">esentyq parser →</a></div>
-                </div>
-            </div>
-        </header>
-
-        <div class="skills">
-            <div class="skill-tag">HTML5 / CSS3</div>
-            <div class="skill-tag">Адаптивная верстка</div>
-            <div class="skill-tag">JavaScript</div>
-            <div class="skill-tag">Интеграция форм</div>
-            <div class="skill-tag">Дизайн под ключ</div>
-            <div class="skill-tag">Python (парсинг)</div>
-        </div>
-
-        <h2 class="section-title">Избранные работы</h2>
-
-        <div class="projects-grid">
-            <!-- 1. G Game -->
-            <a href="https://youkku268-ship-it.github.io/ggame-v3/" class="project-card" target="_blank">
-                <div>
-                    <span class="project-category">Киберспорт / Bento Grid</span>
-                    <div class="project-title">G Game</div>
-                    <div class="project-desc">Современный светлый интерфейс с интерактивными тарифами для компьютерного клуба.</div>
-                </div>
-                <div class="project-link">Смотреть сайт →</div>
-            </a>
-
-            <!-- 2. Достоевский -->
-            <a href="https://youkku268-ship-it.github.io/dostoevsky/" class="project-card" target="_blank">
-                <div>
-                    <span class="project-category">Кофейня / Литературный стиль</span>
-                    <div class="project-title">Достоевский ФМ</div>
-                    <div class="project-desc">Кастомный лендинг с необычным темным дизайном, меню и формой бронирования столика.</div>
-                </div>
-                <div class="project-link">Смотреть сайт →</div>
-            </a>
-
-            <!-- 3. AutoDreams -->
-            <a href="https://youkku268-ship-it.github.io/autodreams/" class="project-card" target="_blank">
-                <div>
-                    <span class="project-category">Детейлинг / Премиум</span>
-                    <div class="project-title">AutoDreams</div>
-                    <div class="project-desc">Темный премиальный дизайн с обширным каталогом услуг и строгой структурой прайса.</div>
-                </div>
-                <div class="project-link">Смотреть сайт →</div>
-            </a>
-
-            <!-- 4. Dolce La Vita -->
-            <a href="https://youkku268-ship-it.github.io/dolce-la-vita/" class="project-card" target="_blank">
-                <div>
-                    <span class="project-category">Флористика / Журнальный стиль</span>
-                    <div class="project-title">Dolce La Vita</div>
-                    <div class="project-desc">Нежный, «сочный» сайт для цветочной мастерской с акцентом на визуал и доставку.</div>
-                </div>
-                <div class="project-link">Смотреть сайт →</div>
-            </a>
-
-            <!-- 5. Амур -->
-            <a href="https://youkku268-ship-it.github.io/amur-wash/" class="project-card" target="_blank">
-                <div>
-                    <span class="project-category">Автомойка / Брутальный стиль</span>
-                    <div class="project-title">Амур</div>
-                    <div class="project-desc">Контрастный сайт с четким прайсом и удобной формой записи на мойку.</div>
-                </div>
-                <div class="project-link">Смотреть сайт →</div>
-            </a>
-
-            <!-- 6. AURA Estate -->
-            <a href="aura.html" class="project-card" target="_blank">
-                <div>
-                    <span class="project-category">Недвижимость / Премиум</span>
-                    <div class="project-title">AURA Estate</div>
-                    <div class="project-desc">Элегантный, минималистичный лендинг для элитной недвижимости с крупной типографикой.</div>
-                </div>
-                <div class="project-link">Смотреть сайт →</div>
-            </a>
-
-            <!-- 7. NOIR -->
-            <a href="noir.html" class="project-card" target="_blank">
-                <div>
-                    <span class="project-category">Ресторан / Темный люкс</span>
-                    <div class="project-title">NOIR</div>
-                    <div class="project-desc">Кинематографичный сайт для премиального ресторана с золотыми акцентами.</div>
-                </div>
-                <div class="project-link">Смотреть сайт →</div>
-            </a>
-
-            <!-- 8. NEXUS -->
-            <a href="nexus.html" class="project-card" target="_blank">
-                <div>
-                    <span class="project-category">IT / Digital Агентство</span>
-                    <div class="project-title">NEXUS</div>
-                    <div class="project-desc">Современный Bento-дизайн с неоновыми градиентами для digital-компании.</div>
-                </div>
-                <div class="project-link">Смотреть сайт →</div>
-            </a>
-        </div>
-
-        <footer>
-            <div class="footer-links">
-                <a href="tools.html">Инструменты</a>
-                <a href="https://youkku268-ship-it.github.io/crm-leads/" target="_blank">CRM</a>
-                <a href="https://youkku268-ship-it.github.io/crm-leads/stats.html" target="_blank">Статистика</a>
-            </div>
-            <p>© 2026 Портфолио. Сделано с душой и кодом.</p>
-            <p style="margin-top: 10px;">Пишите: <a href="https://t.me/esentyq" target="_blank">@esentyq</a></p>
-        </footer>
+    <!-- 1 G Game -->
+    <div class="showcase">
+      <div class="info-col">
+        <span class="category">Киберспорт / Bento Grid</span>
+        <h3>G Game</h3>
+        <p>Современный светлый интерфейс с интерактивными тарифами для компьютерного клуба.</p>
+        <a href="https://youkku268-ship-it.github.io/ggame-v3/" target="_blank" class="view-btn">Открыть сайт →</a>
+      </div>
+      <div class="preview-col">
+        <a href="https://youkku268-ship-it.github.io/ggame-v3/" target="_blank" class="preview-link">
+          <div class="browser-frame">
+            <div class="browser-top"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="browser-url">youkku268-ship-it.github.io/ggame-v3/</span></div>
+            <div class="iframe-wrap"><iframe data-src="https://youkku268-ship-it.github.io/ggame-v3/" loading="lazy"></iframe></div>
+          </div>
+        </a>
+      </div>
     </div>
 
-    <script>
-        // Живая статистика из leads.json
-        fetch('https://raw.githubusercontent.com/youkku268-ship-it/crm-leads/main/leads.json?t=' + Date.now())
-            .then(r => r.json())
-            .then(d => {
-                if (!Array.isArray(d)) return;
-                document.getElementById('lsTotal').textContent = d.length;
-                document.getElementById('lsCities').textContent = [...new Set(d.map(x => x['Город']).filter(Boolean))].length;
-                document.getElementById('lsNiches').textContent = [...new Set(d.map(x => x['Ниша']).filter(Boolean))].length;
-            })
-            .catch(() => {});
-    </script>
+    <!-- 2 Достоевский -->
+    <div class="showcase">
+      <div class="info-col">
+        <span class="category">Кофейня / Литературный стиль</span>
+        <h3>Достоевский ФМ</h3>
+        <p>Кастомный лендинг с необычным темным дизайном, меню и формой бронирования столика.</p>
+        <a href="https://youkku268-ship-it.github.io/dostoevsky/" target="_blank" class="view-btn">Открыть сайт →</a>
+      </div>
+      <div class="preview-col">
+        <a href="https://youkku268-ship-it.github.io/dostoevsky/" target="_blank" class="preview-link">
+          <div class="browser-frame">
+            <div class="browser-top"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="browser-url">youkku268-ship-it.github.io/dostoevsky/</span></div>
+            <div class="iframe-wrap"><iframe data-src="https://youkku268-ship-it.github.io/dostoevsky/" loading="lazy"></iframe></div>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <!-- 3 AutoDreams -->
+    <div class="showcase">
+      <div class="info-col">
+        <span class="category">Детейлинг / Премиум</span>
+        <h3>AutoDreams</h3>
+        <p>Темный премиальный дизайн с обширным каталогом услуг и строгой структурой прайса.</p>
+        <a href="https://youkku268-ship-it.github.io/autodreams/" target="_blank" class="view-btn">Открыть сайт →</a>
+      </div>
+      <div class="preview-col">
+        <a href="https://youkku268-ship-it.github.io/autodreams/" target="_blank" class="preview-link">
+          <div class="browser-frame">
+            <div class="browser-top"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="browser-url">youkku268-ship-it.github.io/autodreams/</span></div>
+            <div class="iframe-wrap"><iframe data-src="https://youkku268-ship-it.github.io/autodreams/" loading="lazy"></iframe></div>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <!-- 4 Dolce La Vita -->
+    <div class="showcase">
+      <div class="info-col">
+        <span class="category">Флористика / Журнальный стиль</span>
+        <h3>Dolce La Vita</h3>
+        <p>Нежный, «сочный» сайт для цветочной мастерской с акцентом на визуал и доставку.</p>
+        <a href="https://youkku268-ship-it.github.io/dolce-la-vita/" target="_blank" class="view-btn">Открыть сайт →</a>
+      </div>
+      <div class="preview-col">
+        <a href="https://youkku268-ship-it.github.io/dolce-la-vita/" target="_blank" class="preview-link">
+          <div class="browser-frame">
+            <div class="browser-top"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="browser-url">youkku268-ship-it.github.io/dolce-la-vita/</span></div>
+            <div class="iframe-wrap"><iframe data-src="https://youkku268-ship-it.github.io/dolce-la-vita/" loading="lazy"></iframe></div>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <!-- 5 Амур -->
+    <div class="showcase">
+      <div class="info-col">
+        <span class="category">Автомойка / Брутальный стиль</span>
+        <h3>Амур</h3>
+        <p>Контрастный сайт с четким прайсом и удобной формой записи на мойку.</p>
+        <a href="https://youkku268-ship-it.github.io/amur-wash/" target="_blank" class="view-btn">Открыть сайт →</a>
+      </div>
+      <div class="preview-col">
+        <a href="https://youkku268-ship-it.github.io/amur-wash/" target="_blank" class="preview-link">
+          <div class="browser-frame">
+            <div class="browser-top"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="browser-url">youkku268-ship-it.github.io/amur-wash/</span></div>
+            <div class="iframe-wrap"><iframe data-src="https://youkku268-ship-it.github.io/amur-wash/" loading="lazy"></iframe></div>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <!-- 6 AURA Estate -->
+    <div class="showcase">
+      <div class="info-col">
+        <span class="category">Недвижимость / Премиум</span>
+        <h3>AURA Estate</h3>
+        <p>Элегантный, минималистичный лендинг для элитной недвижимости с крупной типографикой.</p>
+        <a href="aura.html" target="_blank" class="view-btn">Открыть сайт →</a>
+      </div>
+      <div class="preview-col">
+        <a href="aura.html" target="_blank" class="preview-link">
+          <div class="browser-frame">
+            <div class="browser-top"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="browser-url">portfolio/aura.html</span></div>
+            <div class="iframe-wrap"><iframe data-src="aura.html" loading="lazy"></iframe></div>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <!-- 7 NOIR -->
+    <div class="showcase">
+      <div class="info-col">
+        <span class="category">Ресторан / Темный люкс</span>
+        <h3>NOIR</h3>
+        <p>Кинематографичный сайт для премиального ресторана с золотыми акцентами.</p>
+        <a href="noir.html" target="_blank" class="view-btn">Открыть сайт →</a>
+      </div>
+      <div class="preview-col">
+        <a href="noir.html" target="_blank" class="preview-link">
+          <div class="browser-frame">
+            <div class="browser-top"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="browser-url">portfolio/noir.html</span></div>
+            <div class="iframe-wrap"><iframe data-src="noir.html" loading="lazy"></iframe></div>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <!-- 8 NEXUS -->
+    <div class="showcase">
+      <div class="info-col">
+        <span class="category">IT / Digital Агентство</span>
+        <h3>NEXUS</h3>
+        <p>Современный Bento-дизайн с неоновыми градиентами для digital-компании.</p>
+        <a href="nexus.html" target="_blank" class="view-btn">Открыть сайт →</a>
+      </div>
+      <div class="preview-col">
+        <a href="nexus.html" target="_blank" class="preview-link">
+          <div class="browser-frame">
+            <div class="browser-top"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="browser-url">portfolio/nexus.html</span></div>
+            <div class="iframe-wrap"><iframe data-src="nexus.html" loading="lazy"></iframe></div>
+          </div>
+        </a>
+      </div>
+    </div>
+
+  </section>
+</div>
+
+<footer>
+  <p>© 2026 Портфолио. Сделано с душой и кодом.</p>
+  <p style="margin-top:8px;">Пишите: <a href="https://t.me/esentyq" target="_blank">@esentyq</a></p>
+</footer>
+
+<script>
+  // Ленивая загрузка превью — iframe грузится только когда блок близко к экрану
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const ifr = entry.target.querySelector('iframe');
+        if (ifr && ifr.dataset.src && !ifr.getAttribute('src')) {
+          ifr.setAttribute('src', ifr.dataset.src);
+        }
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { rootMargin: '400px' });
+  document.querySelectorAll('.iframe-wrap').forEach(el => observer.observe(el));
+
+  // Масштабируем iframe под ширину контейнера (внутри всегда 1440px-версия)
+  function scaleIframes() {
+    document.querySelectorAll('.iframe-wrap').forEach(wrap => {
+      const ifr = wrap.querySelector('iframe');
+      if (ifr) ifr.style.transform = `scale(${wrap.clientWidth / 1440})`;
+    });
+  }
+  window.addEventListener('load', scaleIframes);
+  window.addEventListener('resize', scaleIframes);
+</script>
 </body>
 </html>
