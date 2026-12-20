@@ -1,84 +1,386 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NEXUS — Digital Агентство</title>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Inter:wght@300;400;500&display=swap');
-        :root { --bg: #09090B; --surface: #18181B; --border: #27272A; --text: #FAFAFA; --purple: #8B5CF6; --blue: #3B82F6; }
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; padding: 20px; }
-        .reveal { opacity: 0; transform: translateY(30px); transition: 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
-        .reveal.active { opacity: 1; transform: translateY(0); }
-        
-        .container { max-width: 1200px; margin: 0 auto; }
-        .header { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; border-bottom: 1px solid var(--border); margin-bottom: 40px; }
-        .logo { font-family: 'Syne', sans-serif; font-size: 24px; font-weight: 800; letter-spacing: -1px; }
-        .logo span { color: var(--purple); }
-        
-        .hero { text-align: center; padding: 100px 0; }
-        .hero h1 { font-family: 'Syne', sans-serif; font-size: clamp(50px, 8vw, 90px); line-height: 1.1; letter-spacing: -2px; margin-bottom: 20px; }
-        .hero h1 .gradient { background: linear-gradient(90deg, var(--purple), var(--blue)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-        .hero p { color: #A1A1AA; font-size: 20px; max-width: 600px; margin: 0 auto 40px; }
-        
-        .bento { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 80px; }
-        .box { background: var(--surface); border: 1px solid var(--border); border-radius: 24px; padding: 40px; transition: 0.3s; }
-        .box:hover { border-color: var(--purple); box-shadow: 0 0 30px rgba(139, 92, 246, 0.1); }
-        .box.large { grid-column: span 2; }
-        .box h3 { font-family: 'Syne', sans-serif; font-size: 28px; margin-bottom: 15px; }
-        .box p { color: #A1A1AA; }
-        
-        .form-box { background: linear-gradient(var(--surface), var(--surface)) padding-box, linear-gradient(90deg, var(--purple), var(--blue)) border-box; border: 2px solid transparent; border-radius: 24px; padding: 60px; text-align: center; max-width: 800px; margin: 0 auto 100px; }
-        .form-box h2 { font-family: 'Syne', sans-serif; font-size: 40px; margin-bottom: 30px; }
-        input { width: 100%; max-width: 400px; padding: 20px; background: var(--bg); border: 1px solid var(--border); border-radius: 12px; color: #fff; margin-bottom: 15px; font-size: 16px; outline: none; }
-        input:focus { border-color: var(--blue); }
-        button { padding: 20px 50px; background: var(--text); color: var(--bg); border: none; border-radius: 12px; font-weight: 700; font-size: 16px; cursor: pointer; transition: 0.3s; }
-        button:hover { background: var(--purple); color: #fff; }
-        
-        @media(max-width: 900px) { .bento { grid-template-columns: 1fr; } .box.large { grid-column: span 1; } }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXUS — Digital Агентство</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Inter:wght@300;400;500;600&display=swap');
+:root { --bg:#09090B; --surface:#18181B; --surface2:#1F1F23; --border:#27272A; --text:#FAFAFA; --muted:#A1A1AA; --purple:#8B5CF6; --blue:#3B82F6; --green:#10B981; }
+* { box-sizing:border-box; margin:0; padding:0; }
+body { background:var(--bg); color:var(--text); font-family:'Inter',sans-serif; padding:24px; line-height:1.6; overflow-x:hidden; }
+h1,h2,h3,h4 { font-family:'Syne',sans-serif; font-weight:700; letter-spacing:-0.5px; }
+.reveal { opacity:0; transform:translateY(30px); transition:0.8s cubic-bezier(0.16,1,0.3,1); }
+.reveal.active { opacity:1; transform:translateY(0); }
+
+.container { max-width:1200px; margin:0 auto; }
+.header { display:flex; justify-content:space-between; align-items:center; padding:24px 0; border-bottom:1px solid var(--border); margin-bottom:40px; }
+.logo { font-family:'Syne',sans-serif; font-size:24px; font-weight:800; }
+.logo span { color:var(--purple); }
+.nav { display:flex; gap:28px; }
+.nav a { color:var(--muted); text-decoration:none; font-size:14px; transition:0.2s; }
+.nav a:hover { color:#fff; }
+.header-btn { background:var(--text); color:var(--bg); padding:10px 22px; border-radius:8px; text-decoration:none; font-size:14px; font-weight:600; transition:0.2s; }
+.header-btn:hover { background:var(--purple); color:#fff; }
+
+/* HERO */
+.hero { text-align:center; padding:100px 0 80px; }
+.hero-tag { display:inline-block; background:rgba(139,92,246,0.15); color:var(--purple); padding:6px 16px; border-radius:20px; font-size:13px; font-weight:600; margin-bottom:24px; border:1px solid rgba(139,92,246,0.3); }
+.hero h1 { font-size:clamp(48px,8vw,96px); line-height:1.05; margin-bottom:24px; letter-spacing:-2px; }
+.hero h1 .gradient { background:linear-gradient(90deg, var(--purple), var(--blue)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+.hero p { color:var(--muted); font-size:20px; max-width:640px; margin:0 auto 40px; }
+.hero-actions { display:flex; gap:16px; justify-content:center; flex-wrap:wrap; }
+.btn { display:inline-block; background:var(--text); color:var(--bg); padding:16px 32px; border-radius:12px; font-weight:700; font-size:15px; text-decoration:none; transition:0.3s; border:none; cursor:pointer; font-family:'Inter',sans-serif; }
+.btn:hover { transform:translateY(-2px); box-shadow:0 8px 24px rgba(255,255,255,0.15); }
+.btn-outline { background:transparent; color:var(--text); border:1px solid var(--border); }
+.btn-outline:hover { border-color:var(--purple); color:var(--purple); }
+
+/* STATS */
+.stats { display:grid; grid-template-columns:repeat(4,1fr); gap:20px; padding:60px 0; border-top:1px solid var(--border); border-bottom:1px solid var(--border); margin-bottom:80px; }
+.stat-num { font-family:'Syne',sans-serif; font-size:48px; font-weight:800; background:linear-gradient(90deg, var(--purple), var(--blue)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; line-height:1; margin-bottom:8px; }
+.stat-label { font-size:13px; color:var(--muted); }
+
+/* SECTION */
+.section { margin-bottom:100px; }
+.section-tag { font-size:12px; text-transform:uppercase; letter-spacing:2px; color:var(--purple); font-weight:700; margin-bottom:12px; }
+.section-title { font-size:clamp(36px,5vw,56px); margin-bottom:16px; }
+.section-desc { color:var(--muted); font-size:17px; max-width:640px; margin-bottom:48px; }
+
+/* SERVICES */
+.services { display:grid; grid-template-columns:repeat(2,1fr); gap:20px; }
+.service { background:var(--surface); border:1px solid var(--border); border-radius:24px; padding:40px; transition:0.4s cubic-bezier(0.16,1,0.3,1); position:relative; overflow:hidden; }
+.service:hover { border-color:var(--purple); transform:translateY(-4px); box-shadow:0 0 40px rgba(139,92,246,0.15); }
+.service-icon { width:56px; height:56px; background:rgba(139,92,246,0.15); border:1px solid rgba(139,92,246,0.3); border-radius:14px; display:flex; align-items:center; justify-content:center; font-size:26px; margin-bottom:24px; }
+.service h3 { font-size:28px; margin-bottom:12px; }
+.service p { color:var(--muted); font-size:15px; margin-bottom:20px; }
+.service-tags { display:flex; gap:8px; flex-wrap:wrap; }
+.tag { background:var(--surface2); border:1px solid var(--border); padding:4px 12px; border-radius:6px; font-size:12px; color:var(--muted); }
+
+/* CASES */
+.cases { display:grid; grid-template-columns:repeat(2,1fr); gap:20px; }
+.case { background:var(--surface); border:1px solid var(--border); border-radius:24px; overflow:hidden; transition:0.3s; cursor:pointer; }
+.case:hover { border-color:var(--border); transform:translateY(-4px); box-shadow:0 20px 60px rgba(0,0,0,0.5); }
+.case-img { height:260px; background-size:cover; background-position:center; position:relative; }
+.case-img::after { content:''; position:absolute; inset:0; background:linear-gradient(180deg, transparent 40%, rgba(9,9,11,0.8)); }
+.case-body { padding:32px; }
+.case-cat { font-size:11px; text-transform:uppercase; letter-spacing:2px; color:var(--purple); font-weight:700; margin-bottom:12px; }
+.case h3 { font-size:22px; margin-bottom:10px; }
+.case p { color:var(--muted); font-size:14px; margin-bottom:20px; }
+.case-result { display:flex; gap:20px; padding-top:20px; border-top:1px solid var(--border); }
+.case-result-item .num { font-family:'Syne',sans-serif; font-size:24px; font-weight:800; color:var(--blue); }
+.case-result-item .lbl { font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:1px; }
+
+/* PROCESS */
+.process-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:20px; }
+.process-step { background:var(--surface); border:1px solid var(--border); border-radius:20px; padding:32px; transition:0.3s; }
+.process-step:hover { border-color:var(--purple); transform:translateY(-3px); }
+.process-num { font-family:'Syne',sans-serif; font-size:14px; color:var(--purple); font-weight:800; letter-spacing:2px; margin-bottom:16px; }
+.process-step h4 { font-size:20px; margin-bottom:10px; }
+.process-step p { color:var(--muted); font-size:14px; }
+
+/* TEAM */
+.team { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+.team-member { background:var(--surface); border:1px solid var(--border); border-radius:20px; overflow:hidden; text-align:center; padding:32px; transition:0.3s; }
+.team-member:hover { border-color:var(--purple); transform:translateY(-4px); }
+.team-avatar { width:100px; height:100px; border-radius:50%; background:linear-gradient(135deg, var(--purple), var(--blue)); display:flex; align-items:center; justify-content:center; font-family:'Syne',sans-serif; font-size:36px; font-weight:800; color:#fff; margin:0 auto 20px; }
+.team-name { font-family:'Syne',sans-serif; font-size:20px; font-weight:700; margin-bottom:4px; }
+.team-role { font-size:13px; color:var(--purple); margin-bottom:12px; }
+.team-bio { font-size:13px; color:var(--muted); }
+
+/* REVIEWS */
+.reviews { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+.review { background:var(--surface); border:1px solid var(--border); border-radius:20px; padding:32px; }
+.review-stars { color:#FFD426; font-size:16px; margin-bottom:16px; }
+.review-text { color:var(--text); font-size:15px; line-height:1.6; margin-bottom:24px; }
+.review-author { display:flex; align-items:center; gap:12px; }
+.review-avatar { width:44px; height:44px; border-radius:50%; background:var(--purple); display:flex; align-items:center; justify-content:center; font-weight:800; color:#fff; }
+.review-name { font-weight:600; font-size:14px; }
+.review-company { font-size:12px; color:var(--muted); }
+
+/* CTA FORM */
+.cta { background:var(--surface); border:1px solid var(--border); border-radius:28px; padding:72px; text-align:center; position:relative; overflow:hidden; margin-bottom:60px; }
+.cta::before { content:''; position:absolute; top:-50%; left:50%; transform:translateX(-50%); width:800px; height:800px; background:radial-gradient(circle, rgba(139,92,246,0.15) 0%, transparent 60%); pointer-events:none; }
+.cta h2 { font-size:clamp(36px,5vw,56px); margin-bottom:16px; position:relative; }
+.cta p { color:var(--muted); font-size:17px; max-width:520px; margin:0 auto 40px; position:relative; }
+.cta form { display:grid; grid-template-columns:1fr 1fr; gap:14px; max-width:600px; margin:0 auto; position:relative; }
+.cta input, .cta select { padding:16px 20px; background:var(--bg); border:1px solid var(--border); border-radius:12px; color:var(--text); font-family:'Inter',sans-serif; font-size:15px; outline:none; transition:0.2s; }
+.cta input:focus, .cta select:focus { border-color:var(--purple); box-shadow:0 0 0 3px rgba(139,92,246,0.15); }
+.cta button { grid-column:1 / -1; padding:18px; background:var(--text); color:var(--bg); border:none; border-radius:12px; font-family:'Inter',sans-serif; font-size:16px; font-weight:700; cursor:pointer; transition:0.3s; }
+.cta button:hover { background:var(--purple); color:#fff; }
+
+/* FOOTER */
+footer { text-align:center; padding:40px 0 20px; border-top:1px solid var(--border); color:var(--muted); font-size:13px; }
+footer .logo { margin-bottom:12px; }
+footer a { color:var(--purple); text-decoration:none; }
+
+@media (max-width:900px) {
+  .nav { display:none; }
+  .stats { grid-template-columns:1fr 1fr; gap:32px; }
+  .services, .cases, .reviews { grid-template-columns:1fr; }
+  .process-grid { grid-template-columns:1fr 1fr; }
+  .team { grid-template-columns:1fr; }
+  .cta { padding:48px 24px; }
+  .cta form { grid-template-columns:1fr; }
+}
+</style>
 </head>
 <body>
-    <div class="container">
-        <header class="reveal">
-            <div class="logo">NEXUS<span>.</span></div>
-            <div>hello@nexus.ru</div>
-        </header>
-        <section class="hero reveal">
-            <h1>Создаем <span class="gradient">цифровое<br>будущее</span> брендов</h1>
-            <p>Мы разрабатываем сайты, приложения и дизайн, которые приносят прибыль.</p>
-        </section>
-        <section class="bento reveal">
-            <div class="box large">
-                <h3>Web Development</h3>
-                <p>Создаем быстрые и безопасные сайты любой сложности. От лендингов до сложных веб-порталов.</p>
-            </div>
-            <div class="box">
-                <h3>UI/UX Design</h3>
-                <p>Проектируем интерфейсы, в которых удобно находиться.</p>
-            </div>
-            <div class="box">
-                <h3>SEO Оптимизация</h3>
-                <p>Выводим сайты в топ поисковых систем.</p>
-            </div>
-            <div class="box large">
-                <h3>Digital Marketing</h3>
-                <p>Настраиваем рекламу, которая окупается. Приводим целевой трафик и увеличиваем конверсию.</p>
-            </div>
-        </section>
-        <section class="form-box reveal">
-            <h2>Обсудить задачу</h2>
-            <form action="https://formsubmit.co/youkku268@gmail.com" method="POST">
-                <input type="text" name="Имя" placeholder="Ваше имя" required><br>
-                <input type="tel" name="Телефон" placeholder="Телефон" required><br>
-                <button type="submit">Отправить</button>
-            </form>
-        </section>
+
+<div class="container">
+  <header class="header">
+    <div class="logo">NEXUS<span>.</span></div>
+    <nav class="nav">
+      <a href="#services">Услуги</a>
+      <a href="#cases">Кейсы</a>
+      <a href="#process">Процесс</a>
+      <a href="#team">Команда</a>
+      <a href="#contact">Контакты</a>
+    </nav>
+    <a href="#contact" class="header-btn">Обсудить проект</a>
+  </header>
+
+  <section class="hero">
+    <div class="hero-tag">Digital-агентство полного цикла</div>
+    <h1>Создаём <span class="gradient">цифровое<br>будущее</span> брендов</h1>
+    <p>Разрабатываем сайты, приложения и дизайн, которые приносят прибыль. С 2018 года · 140+ проектов · 47 довольных клиентов.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn">Начать проект</a>
+      <a href="#cases" class="btn btn-outline">Смотреть кейсы</a>
     </div>
-    <script>
-        const observer = new IntersectionObserver((entries) => { entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('active'); }); }, { threshold: 0.1 });
-        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-    </script>
+  </section>
+
+  <section class="stats reveal">
+    <div><div class="stat-num">140+</div><div class="stat-label">проектов запущено</div></div>
+    <div><div class="stat-num">47</div><div class="stat-label">постоянных клиентов</div></div>
+    <div><div class="stat-num">6</div><div class="stat-label">лет на рынке</div></div>
+    <div><div class="stat-num">4.9</div><div class="stat-label">рейтинг на Clutch</div></div>
+  </section>
+
+  <section class="section" id="services">
+    <div class="reveal">
+      <div class="section-tag">Услуги</div>
+      <h2 class="section-title">Что мы делаем</h2>
+      <p class="section-desc">Полный цикл digital-разработки — от стратегии до запуска и поддержки.</p>
+    </div>
+    <div class="services">
+      <div class="service reveal">
+        <div class="service-icon">💻</div>
+        <h3>Web Development</h3>
+        <p>Создаём быстрые и безопасные сайты любой сложности. От лендингов до сложных веб-порталов и SaaS-платформ.</p>
+        <div class="service-tags"><span class="tag">React</span><span class="tag">Next.js</span><span class="tag">Node.js</span></div>
+      </div>
+      <div class="service reveal">
+        <div class="service-icon">🎨</div>
+        <h3>UI/UX Design</h3>
+        <p>Проектируем интерфейсы, в которых удобно находиться. Дизайн-системы, прототипы, пользовательские исследования.</p>
+        <div class="service-tags"><span class="tag">Figma</span><span class="tag">Design System</span><span class="tag">Prototyping</span></div>
+      </div>
+      <div class="service reveal">
+        <div class="service-icon">📈</div>
+        <h3>Digital Marketing</h3>
+        <p>Настраиваем рекламу, которая окупается. Приводим целевой трафик и увеличиваем конверсию.</p>
+        <div class="service-tags"><span class="tag">SEO</span><span class="tag">PPC</span><span class="tag">Analytics</span></div>
+      </div>
+      <div class="service reveal">
+        <div class="service-icon">📱</div>
+        <h3>Mobile Apps</h3>
+        <p>Разрабатываем мобильные приложения для iOS и Android. Нативная и кросс-платформенная разработка.</p>
+        <div class="service-tags"><span class="tag">React Native</span><span class="tag">Flutter</span><span class="tag">Swift</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="cases">
+    <div class="reveal">
+      <div class="section-tag">Кейсы</div>
+      <h2 class="section-title">Результаты работы</h2>
+      <p class="section-desc">Реальные проекты с измеримыми результатами.</p>
+    </div>
+    <div class="cases">
+      <div class="case reveal">
+        <div class="case-img" style="background-image:url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=1000&auto=format&fit=crop')"></div>
+        <div class="case-body">
+          <div class="case-cat">E-commerce</div>
+          <h3>Интернет-магазин мебели</h3>
+          <p>Полная разработка: от аудита и UX до интеграции с 1С и запуска рекламы.</p>
+          <div class="case-result">
+            <div class="case-result-item"><div class="num">+240%</div><div class="lbl">конверсия</div></div>
+            <div class="case-result-item"><div class="num">×3</div><div class="lbl">выручка</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="case reveal">
+        <div class="case-img" style="background-image:url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1000&auto=format&fit=crop')"></div>
+        <div class="case-body">
+          <div class="case-cat">SaaS</div>
+          <h3>B2B-платформа для логистики</h3>
+          <p>Разработка личного кабинета для грузоперевозчиков. Интеграция с 1С, CRM, ЭДО.</p>
+          <div class="case-result">
+            <div class="case-result-item"><div class="num">2 400</div><div class="lbl">активных пользователей</div></div>
+            <div class="case-result-item"><div class="num">−40%</div><div class="lbl">время обработки заказа</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="case reveal">
+        <div class="case-img" style="background-image:url('https://images.unsplash.com/photo-1618556450994-a6a128ef0d9d?q=80&w=1000&auto=format&fit=crop')"></div>
+        <div class="case-body">
+          <div class="case-cat">Restaurant Tech</div>
+          <h3>Сеть ресторанов — сайт + приложение</h3>
+          <p>Единая digital-экосистема: сайт, приложение с доставкой, программа лояльности.</p>
+          <div class="case-result">
+            <div class="case-result-item"><div class="num">+180%</div><div class="lbl">онлайн-заказов</div></div>
+            <div class="case-result-item"><div class="num">12</div><div class="lbl">ресторанов в системе</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="case reveal">
+        <div class="case-img" style="background-image:url('https://images.unsplash.com/photo-1551650975-87deedd944c3?q=80&w=1000&auto=format&fit=crop')"></div>
+        <div class="case-body">
+          <div class="case-cat">Fintech</div>
+          <h3>Мобильный банк для B2B</h3>
+          <p>iOS/Android приложение для корпоративных клиентов. Онлайн-платежи, аналитика, документация.</p>
+          <div class="case-result">
+            <div class="case-result-item"><div class="num">8 000+</div><div class="lbl">активных пользователей</div></div>
+            <div class="case-result-item"><div class="num">4.8</div><div class="lbl">рейтинг в сторах</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="process">
+    <div class="reveal">
+      <div class="section-tag">Процесс</div>
+      <h2 class="section-title">Как мы работаем</h2>
+      <p class="section-desc">Прозрачный процесс с чёткими этапами и сроками.</p>
+    </div>
+    <div class="process-grid">
+      <div class="process-step reveal">
+        <div class="process-num">01</div>
+        <h4>Бриф</h4>
+        <p>Обсуждаем задачу, цели, целевую аудиторию, конкурентов. Формируем ТЗ.</p>
+      </div>
+      <div class="process-step reveal">
+        <div class="process-num">02</div>
+        <h4>Дизайн</h4>
+        <p>Прототип, дизайн-концепция, итерации. Согласовываем каждую деталь.</p>
+      </div>
+      <div class="process-step reveal">
+        <div class="process-num">03</div>
+        <h4>Разработка</h4>
+        <p>Верстка, бэкенд, интеграции. Работаем спринтами по 2 недели.</p>
+      </div>
+      <div class="process-step reveal">
+        <div class="process-num">04</div>
+        <h4>Запуск и поддержка</h4>
+        <p>Деплой, тестирование, аналитика. Поддержка и развитие после запуска.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="team">
+    <div class="reveal">
+      <div class="section-tag">Команда</div>
+      <h2 class="section-title">Кто делает проект</h2>
+      <p class="section-desc">Небольшая команда сеньоров. Каждый проект — под личным контролем.</p>
+    </div>
+    <div class="team">
+      <div class="team-member reveal">
+        <div class="team-avatar">А</div>
+        <div class="team-name">Алексей Петров</div>
+        <div class="team-role">Founder / Tech Lead</div>
+        <div class="team-bio">10 лет в разработке. Ex-Яндекс, Ex-Тинькофф. Отвечает за архитектуру и запуск.</div>
+      </div>
+      <div class="team-member reveal">
+        <div class="team-avatar">М</div>
+        <div class="team-name">Мария Сидорова</div>
+        <div class="team-role">Lead Designer</div>
+        <div class="team-bio">8 лет в UI/UX. Работала с крупными брендами. Отвечает за визуал и дизайн-системы.</div>
+      </div>
+      <div class="team-member reveal">
+        <div class="team-avatar">Д</div>
+        <div class="team-name">Дмитрий Козлов</div>
+        <div class="team-role">Backend Engineer</div>
+        <div class="team-bio">7 лет в backend. Python, Go, Node.js. Отвечает за серверную часть и интеграции.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="reveal">
+      <div class="section-tag">Отзывы</div>
+      <h2 class="section-title">Что говорят клиенты</h2>
+    </div>
+    <div class="reviews">
+      <div class="review reveal">
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text">«Заказывали сайт и рекламу. За 3 месяца выручка выросла в 3 раза. Рекомендую».</div>
+        <div class="review-author">
+          <div class="review-avatar">И</div>
+          <div><div class="review-name">Игорь С.</div><div class="review-company">CEO, «Мебель Плюс»</div></div>
+        </div>
+      </div>
+      <div class="review reveal">
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text">«Профессиональная команда. Сделали всё в срок и даже лучше, чем мы ожидали».</div>
+        <div class="review-author">
+          <div class="review-avatar">Е</div>
+          <div><div class="review-name">Екатерина М.</div><div class="review-company">CMO, «ГрузЛогистик»</div></div>
+        </div>
+      </div>
+      <div class="review reveal">
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text">«Разработали сложную SaaS-платформу. Всё работает как часы, поддержка на высшем уровне».</div>
+        <div class="review-author">
+          <div class="review-avatar">С</div>
+          <div><div class="review-name">Сергей В.</div><div class="review-company">CTO, «Логистика 2.0»</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta reveal" id="contact">
+    <div class="section-tag">Контакты</div>
+    <h2>Обсудить задачу</h2>
+    <p>Расскажите о проекте — ответим в течение 24 часов и предложим решение.</p>
+    <form action="https://formsubmit.co/youkku268@gmail.com" method="POST">
+      <input type="hidden" name="_subject" value="Заявка NEXUS">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="text" name="Имя" placeholder="Ваше имя" required>
+      <input type="tel" name="Телефон" placeholder="Телефон" required>
+      <input type="email" name="Email" placeholder="Email">
+      <select name="Услуга">
+        <option value="">Что нужно?</option>
+        <option>Web Development</option>
+        <option>UI/UX Design</option>
+        <option>Mobile App</option>
+        <option>Digital Marketing</option>
+        <option>Комплексный проект</option>
+      </select>
+      <input type="text" name="Бюджет" placeholder="Бюджет">
+      <button type="submit">Отправить заявку</button>
+    </form>
+  </section>
+
+  <footer>
+    <div class="logo">NEXUS<span>.</span></div>
+    <p>© 2026 NEXUS Digital Agency · <a href="https://t.me/esentyq">@esentyq</a></p>
+    <p style="margin-top:8px; font-size:12px;">Демо-сайт для портфолио</p>
+  </footer>
+</div>
+
+<script>
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('active'); obs.unobserve(e.target); } });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const id = a.getAttribute('href');
+    if (id.length > 1) { e.preventDefault(); document.querySelector(id)?.scrollIntoView({ behavior:'smooth' }); }
+  });
+});
+</script>
 </body>
 </html>
